@@ -1,10 +1,10 @@
-# 废料打包线的残包归属与实重装笼
+# 气动送样盒的压力余程与分岔交接
 
 fixtures/program.txt 保存源声明或示例规程。fixtures/records.json 保存与之对应的合成工位或业务记录。
 
 ## 交换约定
 
-fed 为实际入压室，switch 为夹门读回。ejected 是实出压室，weighed 是笼的计量证据，sealed 是实封。mixMax 为非主料可接受质量上界。
+pressure 的 coast 为泄压后仍可走的格数。reported-valve 为实位。entered、scanned 和 caught 是设备实见；accepted 仅受理。物理位置用本次启动 run 和箱号关联。
 
 ## 读取资料
 

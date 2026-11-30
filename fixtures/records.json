@@ -1,89 +1,106 @@
 {
-  "press": {
-    "residueCap": 4,
-    "capacity": 10
-  },
-  "cages": {
-    "C": {
-      "max": 10,
-      "main": "B",
-      "mixMax": 1
+  "graph": {
+    "AX": {
+      "length": 3,
+      "reversible": true
     },
-    "M": {
-      "max": 12,
-      "main": "mixed",
-      "mixMax": 12
+    "XB": {
+      "length": 4,
+      "reversible": true
+    },
+    "XC": {
+      "length": 2
+    },
+    "EF": {
+      "length": 3
     }
   },
+  "requests": [
+    {
+      "box": "K2",
+      "path": [
+        "B",
+        "X",
+        "A"
+      ],
+      "wanted": 7
+    },
+    {
+      "box": "K3",
+      "path": [
+        "E",
+        "F"
+      ],
+      "wanted": 7
+    }
+  ],
   "events": [
     {
-      "device": "press",
-      "kind": "fed",
-      "material": "A",
-      "cycle": 1,
-      "weight": 6
-    },
-    {
-      "device": "press",
-      "kind": "ejected",
-      "packet": "P1",
-      "cycle": 1,
-      "weight": [
-        3,
-        4
+      "device": "A",
+      "kind": "entered",
+      "box": "K1",
+      "run": 1,
+      "path": [
+        "A",
+        "X",
+        "B"
       ],
-      "cage": "M"
+      "at": 5
     },
     {
-      "device": "press",
-      "kind": "switch",
-      "material": "B",
-      "cycle": 2
+      "device": "X",
+      "kind": "pressure",
+      "span": [
+        5,
+        8
+      ],
+      "coast": [
+        1,
+        3
+      ],
+      "going": "toward-B"
     },
     {
-      "device": "press",
-      "kind": "fed",
-      "material": "B",
-      "cycle": 2,
-      "weight": 5
+      "device": "X",
+      "kind": "accepted",
+      "turn": "XC",
+      "at": 6
+    },
+    {
+      "device": "X",
+      "kind": "reported-valve",
+      "turn": "XC",
+      "at": 8
+    },
+    {
+      "device": "B",
+      "kind": "scanned",
+      "box": "K1",
+      "run": 0,
+      "at": 4,
+      "received": 9
     },
     {
       "device": "C",
-      "kind": "weighed",
-      "cycle": 2,
-      "weight": [
-        5,
-        6
-      ]
-    },
-    {
-      "device": "press",
-      "kind": "ejected",
-      "packet": "P2",
-      "cycle": 2,
-      "weight": [
-        5,
-        6
-      ],
-      "cage": "C",
-      "late": true
-    },
-    {
-      "device": "M",
-      "kind": "sealed",
-      "cycle": 1,
+      "kind": "caught",
+      "box": "K1",
+      "run": 1,
       "at": 9
     }
   ],
   "offers": [
     {
-      "kind": "check-residue",
+      "at": 7,
+      "kind": "scan",
+      "site": "X",
       "cost": 1
     },
     {
-      "kind": "weigh-packet",
-      "cost": 1
+      "at": 8,
+      "kind": "vent",
+      "site": "XB",
+      "cost": 2
     }
   ],
-  "budget": 1
+  "budget": 2
 }
