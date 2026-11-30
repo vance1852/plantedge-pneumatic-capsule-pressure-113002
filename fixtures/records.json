@@ -1,0 +1,89 @@
+{
+  "press": {
+    "residueCap": 4,
+    "capacity": 10
+  },
+  "cages": {
+    "C": {
+      "max": 10,
+      "main": "B",
+      "mixMax": 1
+    },
+    "M": {
+      "max": 12,
+      "main": "mixed",
+      "mixMax": 12
+    }
+  },
+  "events": [
+    {
+      "device": "press",
+      "kind": "fed",
+      "material": "A",
+      "cycle": 1,
+      "weight": 6
+    },
+    {
+      "device": "press",
+      "kind": "ejected",
+      "packet": "P1",
+      "cycle": 1,
+      "weight": [
+        3,
+        4
+      ],
+      "cage": "M"
+    },
+    {
+      "device": "press",
+      "kind": "switch",
+      "material": "B",
+      "cycle": 2
+    },
+    {
+      "device": "press",
+      "kind": "fed",
+      "material": "B",
+      "cycle": 2,
+      "weight": 5
+    },
+    {
+      "device": "C",
+      "kind": "weighed",
+      "cycle": 2,
+      "weight": [
+        5,
+        6
+      ]
+    },
+    {
+      "device": "press",
+      "kind": "ejected",
+      "packet": "P2",
+      "cycle": 2,
+      "weight": [
+        5,
+        6
+      ],
+      "cage": "C",
+      "late": true
+    },
+    {
+      "device": "M",
+      "kind": "sealed",
+      "cycle": 1,
+      "at": 9
+    }
+  ],
+  "offers": [
+    {
+      "kind": "check-residue",
+      "cost": 1
+    },
+    {
+      "kind": "weigh-packet",
+      "cost": 1
+    }
+  ],
+  "budget": 1
+}
